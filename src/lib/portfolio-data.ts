@@ -1,8 +1,23 @@
 import { unstable_cache } from 'next/cache'
-import { getPayloadClient } from '@/lib/payload'
 import { CASE_STUDIES_TAG, PORTFOLIO_TAG, caseStudyTag } from '@/lib/content-cache'
 import type { Media, CaseStudy, Portfolio } from '@/payload-types'
 import type { MediaView, PortfolioView, StudyView } from '@/types/portfolio'
+import caseStudiesBackup from '../../content-backup/case-studies.restore.json'
+import portfolioBackup from '../../content-backup/portfolio.restore.json'
+
+const hasFigmaBackend = Boolean(
+  process.env.FIGMA_EID || process.env.FIGMA_CONTENT_API_CONTENT_SYSTEM_ID,
+)
+
+async function getAvailablePayloadClient() {
+  if (!hasFigmaBackend) return null
+  const { getPayloadClient } = await import('@/lib/payload')
+  return getPayloadClient()
+}
+
+function backupCaseStudies() {
+  return caseStudiesBackup.documents.map((entry) => entry.data as unknown as CaseStudy)
+}
 
 function mediaView(value: number | string | Media | null | undefined): MediaView | undefined {
   if (!value || typeof value !== 'object' || !value.url) return undefined
@@ -92,7 +107,10 @@ function portfolioView(doc: Portfolio): PortfolioView {
 
 export const getPortfolio = unstable_cache(
   async () => {
-    const payload = await getPayloadClient()
+    const payload = await getAvailablePayloadClient()
+    if (!payload) {
+      return portfolioView(portfolioBackup.data as unknown as Portfolio)
+    }
     const doc = await payload.findGlobal({
       slug: 'portfolio',
       depth: 1,
@@ -107,7 +125,8 @@ export const getPortfolio = unstable_cache(
 
 export const getCaseStudies = unstable_cache(
   async () => {
-    const payload = await getPayloadClient()
+    const payload = await getAvailablePayloadClient()
+    if (!payload) return backupCaseStudies().map(studyView)
     const result = await payload.find({
       collection: 'case-studies',
       depth: 1,
@@ -125,7 +144,11 @@ export const getCaseStudies = unstable_cache(
 export async function getCaseStudy(slug: string) {
   return unstable_cache(
     async () => {
-      const payload = await getPayloadClient()
+      const payload = await getAvailablePayloadClient()
+      if (!payload) {
+        const doc = backupCaseStudies().find((item) => item.slug === slug)
+        return doc ? studyView(doc) : null
+      }
       const result = await payload.find({
         collection: 'case-studies',
         depth: 2,
