@@ -1,0 +1,11 @@
+{
+  "exportedAt": "2026-10-30T13:21:39.856010+00:00",
+  "caseStudiesPublished": 5,
+  "caseStudiesCurrent": 5,
+  "media": 0,
+  "source": "Figma-managed Payload",
+  "notes": [
+    "Les identifiants techniques et champs d’audit ont été retirés pour rendre les données portables.",
+    "Le snapshot courant conserve les états draft/published."
+  ]
+}
