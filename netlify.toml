@@ -1,0 +1,12 @@
+[build]
+  command = "pnpm --dir static-site install --frozen-lockfile --ignore-workspace && pnpm --dir static-site build"
+  publish = "static-site/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PNPM_VERSION = "10"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
