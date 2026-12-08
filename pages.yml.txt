@@ -1,0 +1,176 @@
+# Configuration Pages CMS (https://pagescms.org)
+# Édite les JSON lus par static-site/ ; chaque sauvegarde crée un commit GitHub,
+# puis Netlify redéploie le site automatiquement.
+
+media:
+  input: static-site/public/images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, avif, svg]
+
+content:
+  # ───────────────────────── Page d'accueil / profil ─────────────────────────
+  - name: portfolio
+    label: Portfolio (accueil, profil, contact)
+    type: file
+    path: content-backup/portfolio.restore.json
+    format: json
+    fields:
+      - { name: slug, type: string, hidden: true }
+      - name: data
+        label: Contenu
+        type: object
+        fields:
+          - { name: _status, type: string, hidden: true }
+
+          # Hero
+          - { name: heroName, label: Nom, type: string }
+          - { name: heroTitle, label: Titre (retour à la ligne autorisé), type: text }
+          - { name: heroSubtitle, label: Sous-titre, type: string }
+          - { name: availability, label: Disponibilité, type: string }
+          - { name: heroPortrait, label: Portrait du hero, type: image }
+          - { name: heroProduct, label: Packshot du hero, type: image }
+          - name: stats
+            label: Chiffres clés
+            type: object
+            list: { max: 4 }
+            fields:
+              - { name: value, label: Valeur, type: number }
+              - { name: prefix, label: Préfixe, type: string }
+              - { name: suffix, label: Suffixe, type: string }
+              - { name: label, label: Libellé, type: string }
+          - name: servicesMarquee
+            label: Bandeau services
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Service, type: string }
+          - name: clientsMarquee
+            label: Bandeau clients
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Client, type: string }
+
+          # À propos
+          - { name: aboutStatement, label: Phrase d'accroche, type: string }
+          - { name: profile, label: Profil, type: text }
+          - name: sectors
+            label: Secteurs
+            type: object
+            list: true
+            fields:
+              - { name: icon, label: Emoji, type: string }
+              - { name: label, label: Secteur, type: string }
+          - name: expertises
+            label: Expertises
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+          - { name: transitionImage, label: Image de transition, type: image }
+
+          # Parcours
+          - name: timeline
+            label: Parcours professionnel
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Poste, type: string }
+              - { name: companyPeriod, label: Entreprise · période, type: string }
+              - { name: text, label: Description, type: text }
+              - { name: highlight, label: Mettre en avant, type: boolean }
+          - name: education
+            label: Formation
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Formation, type: string }
+              - { name: schoolYear, label: École, année, type: string }
+          - { name: educationImage, label: Image formation, type: image }
+
+          # Contact
+          - { name: email, label: Email, type: string }
+          - { name: phone, label: Téléphone, type: string }
+          - { name: linkedin, label: LinkedIn, type: string }
+          - { name: contactPortrait, label: Portrait contact, type: image }
+
+  # ───────────────────────────── Études de cas ──────────────────────────────
+  - name: case-studies
+    label: Études de cas
+    type: file
+    path: content-backup/case-studies.restore.json
+    format: json
+    fields:
+      - { name: slug, type: string, hidden: true }
+      - { name: returning, type: boolean, hidden: true }
+      - name: documents
+        label: Études de cas
+        type: object
+        list: true
+        fields:
+          - name: data
+            label: Étude
+            type: object
+            fields:
+              - { name: _status, type: string, hidden: true }
+              - { name: order, label: Ordre d'affichage, type: number }
+              - { name: client, label: Client, type: string }
+              - { name: slug, label: Slug (URL), type: string }
+              - { name: sector, label: Secteur, type: string }
+              - { name: role, label: Rôle, type: string }
+              - { name: subject, label: Sujet de la carte, type: string }
+              - { name: title, label: Titre principal, type: string }
+              - { name: summary, label: Résumé, type: text }
+              - name: visualStyle
+                label: Style du placeholder
+                type: select
+                options:
+                  values:
+                    - { value: desserts, label: Desserts }
+                    - { value: cooperl, label: Cooperl }
+                    - { value: chanel, label: Chanel }
+                    - { value: groupama, label: Groupama }
+                    - { value: sarenza, label: Sarenza }
+                    - { value: neutral, label: Neutre }
+              - { name: statusText, label: Statut (texte), type: string }
+              - { name: statusLabel, label: Statut (libellé), type: string }
+              - { name: coverImage, label: Image de couverture, type: image }
+              - { name: context, label: Contexte, type: text }
+              - { name: problem, label: Problème, type: text }
+              - { name: question, label: Question, type: text }
+              - { name: process, label: Process, type: text }
+              - { name: processImage, label: Image du process, type: image }
+              - name: users
+                label: Utilisateurs
+                type: object
+                list: true
+                fields:
+                  - { name: icon, label: Emoji, type: string }
+                  - { name: title, label: Titre, type: string }
+                  - { name: text, label: Texte, type: text }
+              - name: screens
+                label: Écrans
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Titre, type: string }
+                  - { name: text, label: Texte, type: text }
+                  - { name: punchline, label: Punchline, type: string }
+                  - { name: image, label: Capture, type: image }
+              - name: results
+                label: Résultats
+                type: object
+                list: true
+                fields:
+                  - { name: icon, label: Emoji, type: string }
+                  - { name: value, label: Valeur, type: string }
+                  - { name: label, label: Libellé, type: string }
+              - name: insights
+                label: Enseignements
+                type: object
+                list: true
+                fields:
+                  - { name: icon, label: Emoji, type: string }
+                  - { name: title, label: Titre, type: string }
+                  - { name: text, label: Texte, type: text }
