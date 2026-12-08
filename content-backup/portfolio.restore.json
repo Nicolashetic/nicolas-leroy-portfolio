@@ -1,35 +1,76 @@
 {
   "slug": "portfolio",
   "data": {
-    "email": "nicolasleroy111@gmail.com",
-    "phone": "06 20 36 56 73",
+    "_status": "published",
+    "heroName": "Nicolas Leroy",
+    "heroTitle": "LEAD UX\nDESIGNER",
+    "heroSubtitle": "Design stratégique • Management • Conseil",
+    "availability": "🚀 Disponible pour rejoindre votre équipe",
+    "heroProduct": "/images/Test.avif",
     "stats": [
       {
-        "label": "ans d’expérience",
         "value": 7,
-        "prefix": null,
-        "suffix": null
+        "label": "ans d’expérience"
       },
       {
-        "label": "designers managés",
         "value": 5,
-        "prefix": null,
-        "suffix": null
+        "label": "designers managés"
       },
       {
-        "label": "secteurs d’activité",
         "value": 8,
         "prefix": "+",
-        "suffix": null
+        "label": "secteurs d’activité"
       },
       {
-        "label": "projets livrés",
         "value": 20,
         "prefix": "+",
-        "suffix": null
+        "label": "projets livrés"
       }
     ],
-    "_status": "published",
+    "servicesMarquee": [
+      {
+        "label": "Design stratégique"
+      },
+      {
+        "label": "Recherche utilisateur"
+      },
+      {
+        "label": "Design system"
+      },
+      {
+        "label": "Prototypage"
+      },
+      {
+        "label": "Facilitation"
+      },
+      {
+        "label": "Management"
+      },
+      {
+        "label": "Conseil"
+      }
+    ],
+    "clientsMarquee": [
+      {
+        "label": "Chanel"
+      },
+      {
+        "label": "Groupama"
+      },
+      {
+        "label": "Cooperl"
+      },
+      {
+        "label": "La Compagnie des Desserts"
+      },
+      {
+        "label": "Sarenza"
+      },
+      {
+        "label": "Cegid"
+      }
+    ],
+    "aboutStatement": "Le design devient un vrai outil d’aide à la décision.",
     "profile": "UX Designer avec 7 ans d’expérience, je pilote une équipe de 5 designers en tant que Lead UX. Je structure les processus design, je fais monter mon équipe en compétences et je conseille les directions produit, marketing et métier pour co-construire des stratégies centrées utilisateur.",
     "sectors": [
       {
@@ -69,32 +110,48 @@
         "label": "Industrie"
       }
     ],
-    "heroName": "Nicolas Leroy",
-    "linkedin": "linkedin.com/in/nicolas-leroy-19980819/",
+    "expertises": [
+      {
+        "title": "Recherche & stratégie",
+        "text": "Recherche utilisateur, tests d’utilisabilité, conseil stratégique, analyse heuristique, benchmark, personas, cartographie des parcours"
+      },
+      {
+        "title": "Conception",
+        "text": "Architecture de l’info, wireframing, prototypage, design d’interaction, design system, facilitation"
+      },
+      {
+        "title": "Management",
+        "text": "Management d’équipe, montée en compétences, suivi de projet, méthode Agile"
+      },
+      {
+        "title": "Outils",
+        "text": "Figma, Maze, Google Analytics, Hotjar, Notion, Miro"
+      }
+    ],
     "timeline": [
       {
-        "text": "Charte graphique et déclinaison, nouvelles pages web, optimisation des performances, A/B testing et analyse du comportement utilisateur.",
         "title": "UX/UI designer",
         "companyPeriod": "Saqara · 2019–2020",
-        "highlight": null
+        "text": "Charte graphique et déclinaison, nouvelles pages web, optimisation des performances, A/B testing et analyse du comportement utilisateur.",
+        "highlight": false
       },
       {
-        "text": "Amélioration de l’expérience, personas, tests utilisateurs, wireframes et ateliers d’idéation.",
         "title": "UX designer",
         "companyPeriod": "Sarenza.com · 2020–2022",
-        "highlight": null
+        "text": "Amélioration de l’expérience, personas, tests utilisateurs, wireframes et ateliers d’idéation.",
+        "highlight": false
       },
       {
-        "text": "Management de 5 designers, 18+ projets grands comptes, structuration des processus, conseil stratégique, recherche utilisateur et veille.",
         "title": "Lead UX designer",
         "companyPeriod": "Talan · 2022–aujourd’hui",
-        "highlight": null
+        "text": "Management de 5 designers, 18+ projets grands comptes, structuration des processus, conseil stratégique, recherche utilisateur et veille.",
+        "highlight": false
       },
       {
-        "text": "Prêt à concevoir la suite. Avec votre équipe.",
         "title": "🚀 UX / Product Designer",
-        "highlight": true,
-        "companyPeriod": "« Votre équipe » · Aujourd’hui → au-delà"
+        "companyPeriod": "« Votre équipe » · Aujourd’hui → au-delà",
+        "text": "Prêt à concevoir la suite. Avec votre équipe.",
+        "highlight": true
       }
     ],
     "education": [
@@ -115,75 +172,8 @@
         "schoolYear": "Google, 2020"
       }
     ],
-    "heroTitle": "LEAD UX\nDESIGNER",
-    "expertises": [
-      {
-        "text": "Recherche utilisateur, tests d’utilisabilité, conseil stratégique, analyse heuristique, benchmark, personas, cartographie des parcours",
-        "title": "Recherche & stratégie"
-      },
-      {
-        "text": "Architecture de l’info, wireframing, prototypage, design d’interaction, design system, facilitation",
-        "title": "Conception"
-      },
-      {
-        "text": "Management d’équipe, montée en compétences, suivi de projet, méthode Agile",
-        "title": "Management"
-      },
-      {
-        "text": "Figma, Maze, Google Analytics, Hotjar, Notion, Miro",
-        "title": "Outils"
-      }
-    ],
-    "availability": "🚀 Disponible pour rejoindre votre équipe",
-    "heroSubtitle": "Design stratégique • Management • Conseil",
-    "aboutStatement": "Le design devient un vrai outil d’aide à la décision.",
-    "clientsMarquee": [
-      {
-        "label": "Chanel"
-      },
-      {
-        "label": "Groupama"
-      },
-      {
-        "label": "Cooperl"
-      },
-      {
-        "label": "La Compagnie des Desserts"
-      },
-      {
-        "label": "Sarenza"
-      },
-      {
-        "label": "Cegid"
-      }
-    ],
-    "servicesMarquee": [
-      {
-        "label": "Design stratégique"
-      },
-      {
-        "label": "Recherche utilisateur"
-      },
-      {
-        "label": "Design system"
-      },
-      {
-        "label": "Prototypage"
-      },
-      {
-        "label": "Facilitation"
-      },
-      {
-        "label": "Management"
-      },
-      {
-        "label": "Conseil"
-      }
-    ],
-    "heroPortrait": null,
-    "heroProduct": null,
-    "educationImage": null,
-    "transitionImage": null,
-    "contactPortrait": null
+    "email": "nicolasleroy111@gmail.com",
+    "phone": "06 20 36 56 73",
+    "linkedin": "linkedin.com/in/nicolas-leroy-19980819/"
   }
 }
