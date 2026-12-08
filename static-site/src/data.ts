@@ -1,8 +1,16 @@
 import caseStudiesBackup from '../../content-backup/case-studies.restore.json'
 import portfolioBackup from '../../content-backup/portfolio.restore.json'
-import type { PortfolioView, StudyView } from './types'
+import type { MediaView, PortfolioView, StudyView } from './types'
 
 type RecordValue = Record<string, any>
+
+// Pages CMS stocke un chemin (ex. "/images/photo.jpg") ; un objet { url, alt } reste accepté.
+function mediaView(value: unknown): MediaView | undefined {
+  if (!value) return undefined
+  if (typeof value === 'string') return { url: value, alt: '' }
+  const media = value as RecordValue
+  return media.url ? { url: media.url, alt: media.alt ?? '' } : undefined
+}
 
 function studyView(doc: RecordValue): StudyView {
   return {
@@ -18,6 +26,8 @@ function studyView(doc: RecordValue): StudyView {
     problem: doc.problem,
     question: doc.question,
     process: doc.process,
+    coverImage: mediaView(doc.coverImage),
+    processImage: mediaView(doc.processImage),
     variant: doc.visualStyle,
     status: doc.statusText ?? undefined,
     statusLabel: doc.statusLabel ?? undefined,
@@ -26,6 +36,7 @@ function studyView(doc: RecordValue): StudyView {
       item.title,
       item.text,
       item.punchline,
+      mediaView(item.image),
     ]),
     results: (doc.results ?? []).map((item: RecordValue) => [
       item.icon,
@@ -46,6 +57,11 @@ function portfolioView(doc: RecordValue): PortfolioView {
     heroTitle: doc.heroTitle,
     heroSubtitle: doc.heroSubtitle,
     availability: doc.availability,
+    heroPortrait: mediaView(doc.heroPortrait),
+    heroProduct: mediaView(doc.heroProduct),
+    educationImage: mediaView(doc.educationImage),
+    transitionImage: mediaView(doc.transitionImage),
+    contactPortrait: mediaView(doc.contactPortrait),
     stats: (doc.stats ?? []).map((item: RecordValue) => ({
       value: item.value,
       prefix: item.prefix ?? '',
